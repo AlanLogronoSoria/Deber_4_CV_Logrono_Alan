@@ -6,5 +6,18 @@ module.exports = defineConfig([
   expoConfig,
   {
     ignores: ['dist/*'],
+    overrides: [
+      {
+        files: ['src/shared/**', 'src/entities/**'],
+        rules: {
+          'no-restricted-imports': [
+            'error',
+            {
+              patterns: ['@features/*', '@pages/*', 'features/*', 'pages/*']
+            }
+          ]
+        }
+      }
+    ],
   },
 ]);
